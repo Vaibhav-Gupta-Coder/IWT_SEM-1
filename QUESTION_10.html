@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Portal</title>
+  <style>
+    /* UI/UX Principle: Consistent palette, readable spacing, and clear visual hierarchy */
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: #f4f6f9;
+      color: #1f2937;
+      line-height: 1.5;
+    }
+
+    /* Keyboard-friendly skip link */
+    .skip-link {
+      position: absolute;
+      top: -45px;
+      left: 16px;
+      background-color: #111827;
+      color: #ffffff;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-weight: bold;
+      text-decoration: none;
+      z-index: 100;
+    }
+
+    .skip-link:focus {
+      top: 10px;
+    }
+
+    /* Clear focus ring for keyboard navigation */
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: 3px solid #f59e0b;
+      outline-offset: 2px;
+    }
+
+    header {
+      background-color: #1e3a8a;
+      color: #ffffff;
+      padding: 16px 24px;
+    }
+
+    header h1 {
+      margin: 0 0 8px 0;
+      font-size: 1.5rem;
+    }
+
+    nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    nav a {
+      color: #e0e7ff;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    nav a:hover,
+    nav a:focus {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+
+    section {
+      background-color: #ffffff;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      margin-top: 0;
+      color: #1e3a8a;
+      font-size: 1.2rem;
+    }
+
+    figure {
+      margin: 0 0 14px 0;
+    }
+
+    figure img {
+      max-width: 100%;
+      width: 320px;
+      height: auto;
+      border-radius: 6px;
+      border: 1px solid #d1d5db;
+      display: block;
+    }
+
+    figcaption {
+      font-size: 0.875rem;
+      color: #4b5563;
+      margin-top: 6px;
+    }
+
+    .btn {
+      display: inline-block;
+      background-color: #2563eb;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 10px 16px;
+      font-size: 0.95rem;
+      cursor: pointer;
+      text-decoration: none;
+      margin-top: 8px;
+    }
+
+    .btn:hover {
+      background-color: #1d4ed8;
+    }
+
+    fieldset {
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      padding: 14px 16px;
+      margin: 0 0 16px 0;
+    }
+
+    legend {
+      font-weight: bold;
+      color: #1e3a8a;
+      padding: 0 6px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 4px;
+    }
+
+    .field-help {
+      display: block;
+      font-size: 0.85rem;
+      color: #4b5563;
+      margin-bottom: 5px;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      max-width: 480px;
+      padding: 8px 10px;
+      border: 1px solid #9ca3af;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      box-sizing: border-box;
+    }
+
+    /* Feedback messages */
+    .alert-info {
+      background-color: #eff6ff;
+      border-left: 4px solid #2563eb;
+      padding: 10px 14px;
+      border-radius: 4px;
+      margin-bottom: 14px;
+    }
+
+    .alert-success {
+      background-color: #ecfdf5;
+      border-left: 4px solid #059669;
+      color: #065f46;
+      padding: 10px 14px;
+      border-radius: 4px;
+      margin-top: 12px;
+      display: none;
+    }
+
+    footer {
+      max-width: 900px;
+      margin: 0 auto 28px auto;
+      padding: 0 16px;
+      font-size: 0.9rem;
+      color: #4b5563;
+    }
+  </style>
+</head>
+<body>
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Top Navigation Menu -->
+  <header>
+    <h1>Student Portal</h1>
+    <nav aria-label="Main Navigation">
+      <ul>
+        <li><a href="#announcements">Announcements</a></li>
+        <li><a href="#courses">My Courses</a></li>
+        <li><a href="#support">Help Desk</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <!-- Section 1: Announcements & Feedback -->
+    <section id="announcements" aria-labelledby="announcements-heading">
+      <h2 id="announcements-heading">Announcements</h2>
+
+      <figure>
+        <img
+          src="https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=600&q=80"
+          alt="Brick college building surrounded by green trees under a clear sky"
+        >
+        <figcaption>Main Academic Block — Campus Services</figcaption>
+      </figure>
+
+      <div class="alert-info" role="status" aria-live="polite">
+        <strong>Notice:</strong> Fall lab registration closes Friday at 5:00 PM.
+      </div>
+      <p>Check your timetable and submit any course or support requests below.</p>
+      <a href="#support" class="btn">Submit a Request</a>
+    </section>
+
+    <!-- Section 2: Courses Overview -->
+    <section id="courses" aria-labelledby="courses-heading">
+      <h2 id="courses-heading">Current Courses</h2>
+      <ul>
+        <li><strong>CS101:</strong> Introduction to Web Foundations — Mon/Wed 10:00 AM</li>
+        <li><strong>MATH110:</strong> Discrete Mathematics — Tue/Thu 11:30 AM</li>
+        <li><strong>ENG105:</strong> Technical Communication — Fri 2:00 PM</li>
+      </ul>
+      <button
+        type="button"
+        class="btn"
+        aria-expanded="false"
+        aria-controls="schedule-msg"
+        onclick="showScheduleNote(this)"
+      >
+        View Exam Reminder
+      </button>
+      <p id="schedule-msg" class="alert-success" role="status" aria-live="polite">
+        Midterm dates will be posted to your student email 2 weeks in advance.
+      </p>
+    </section>
+
+    <!-- Section 3: Student Support Form -->
+    <section id="support" aria-labelledby="support-heading">
+      <h2 id="support-heading">Student Help Desk Form</h2>
+      <form onsubmit="handleFormSubmit(event)" novalidate>
+        <fieldset>
+          <legend>Student Information</legend>
+
+          <div class="form-group">
+            <label for="student-name">Full Name (required)</label>
+            <span id="name-help" class="field-help">Enter your full name as registered with the college.</span>
+            <input
+              type="text"
+              id="student-name"
+              name="studentName"
+              required
+              aria-describedby="name-help"
+              autocomplete="name"
+              placeholder="e.g., Jordan Taylor"
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="student-id">Student ID (required)</label>
+            <span id="id-help" class="field-help">Use your portal ID format, such as STU-2026-042.</span>
+            <input
+              type="text"
+              id="student-id"
+              name="studentId"
+              required
+              aria-describedby="id-help"
+              placeholder="e.g., STU-2026-042"
+            >
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Request Details</legend>
+
+          <div class="form-group">
+            <label for="topic">Support Topic</label>
+            <select id="topic" name="topic">
+              <option value="course-registration">Course Registration</option>
+              <option value="id-card">Student ID Card</option>
+              <option value="technical-issue">Portal Login / Technical Issue</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="message">How can we help? (required)</label>
+            <span id="message-help" class="field-help">Include course codes or error details so staff can assist faster.</span>
+            <textarea
+              id="message"
+              name="message"
+              rows="3"
+              required
+              aria-describedby="message-help"
+              placeholder="Describe your question briefly..."
+            ></textarea>
+          </div>
+        </fieldset>
+
+        <button type="submit" class="btn">Send Request</button>
+      </form>
+
+      <div id="form-feedback" class="alert-success" role="status" aria-live="polite">
+        Your request has been recorded for this session. We typically reply within 1–2 business days.
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 VAIBHAV GUPTA. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>

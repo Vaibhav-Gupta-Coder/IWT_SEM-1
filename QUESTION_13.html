@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+
+<head>
+
+    <title>
+
+        Service Card Example
+
+    </title>
+
+    <style>
+        /* 
+          1. BOX-SIZING PROPERTY: 
+          'border-box' ensures that padding and borders are included in the 
+          total width and height, preventing unexpected sizing issues.
+        */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            /* Background for the overall page */
+            background-color: #f0f4f8;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        /* Card Container Styling */
+        .service-card {
+            /* Width and Height */
+            width: 320px;
+            height: 440px;
+
+            /* Background */
+            background-color: #ffffff;
+
+            /* Border & Radius */
+            border: 2px solid #e1e8ed;
+            border-radius: 12px;
+
+            /* Padding (space inside the card) */
+            padding: 24px;
+
+            /* Margin (space outside the card) */
+            margin: 20px;
+
+            /* Flexbox layout to space elements inside nicely */
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Placeholder box for the product/service image */
+        .card-image-placeholder {
+            width: 100%;
+            height: 160px;
+            background-color: #4f46e5;
+            /* Background */
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        /* Typography & Spacing */
+        .card-title {
+            font-size: 20px;
+            color: #1f2937;
+            margin-top: 16px;
+            /* Margin */
+            margin-bottom: 8px;
+            /* Margin */
+        }
+
+        .card-description {
+            font-size: 14px;
+            color: #4b5563;
+            line-height: 1.5;
+        }
+
+        /* Action Button */
+        .card-btn {
+            width: 100%;
+            padding: 12px;
+            /* Padding inside the button */
+            background-color: #4f46e5;
+            /* Background */
+            color: #ffffff;
+            border: none;
+            /* No border */
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .card-btn:hover {
+            background-color: #4338ca;
+            /* Darker background on hover */
+        }
+
+        /* 5. Clean, Professional Footer Styling (Not button-styled!) */
+        footer {
+            width: 100%;
+            padding: 16px;
+            background-color: #ffffff;
+            border-top: 1px solid #e2e8f0;
+            text-align: center;
+            font-size: 13px;
+            color: #64748b;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Product/Service Card -->
+    <div class="service-card">
+        <div>
+            <div class="card-image-placeholder">Service Image</div>
+            <h2 class="card-title">Web Design Package</h2>
+            <p class="card-description">Get a custom, responsive, and modern website tailored specifically to grow your
+                brand and business.</p>
+        </div>
+        <button class="card-btn">Book Service</button>
+    </div>
+
+    <footer>
+        &copy; 2026 CODE BY: <strong> VAIBHAV GUPTA </strong>. All rights reserved at <strong> G5.
+        </strong>
+    </footer>
+
+</body>
+
+</html>

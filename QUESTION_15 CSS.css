@@ -1,0 +1,247 @@
+/* Base reset and root font size (1rem = 16px on standard screens) */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  background-color: #f4f5f7;
+  color: #111827;
+}
+
+/* Viewport-height hero banner scaled with relative typography */
+.breaking-banner {
+  min-height: 28vh;
+  max-height: 320px;
+  padding: 2.5rem 4vw; /* Relative rem padding + viewport-width horizontal spacing */
+  background-color: #111827;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.breaking-tag {
+  display: inline-block;
+  width: fit-content;
+  background-color: #dc2626;
+  color: #ffffff;
+  font-family: Arial, sans-serif;
+  font-size: 0.75rem;
+  font-weight: bold;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.3em 0.7em; /* em scales relative to the badge's own font size */
+  border-radius: 4px;
+  margin-bottom: 0.75rem;
+}
+
+.breaking-banner h1 {
+  margin: 0 0 0.5rem 0;
+  font-size: clamp(1.5rem, 3.2vw, 2.5rem); /* Scales smoothly with viewport width */
+  line-height: 1.2;
+}
+
+.breaking-banner p {
+  margin: 0;
+  max-width: 62ch; /* Comfortable reading width in character units */
+  color: #e5e7eb;
+  font-size: 1rem;
+}
+
+/* Top navigation bar */
+.top-nav {
+  background-color: #ffffff;
+  border-bottom: 1px solid #d1d5db;
+  font-family: Arial, sans-serif;
+}
+
+.nav-list {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0.75rem 4vw;
+  max-width: 1200px;
+  display: flex;
+  flex-direction: column; /* Mobile-first: stacked links */
+  gap: 0.5rem;
+}
+
+.nav-list a {
+  display: block;
+  padding: 0.4rem 0.6rem;
+  color: #1f2937;
+  text-decoration: none;
+  font-weight: 600;
+  border-radius: 4px;
+}
+
+.nav-list a:hover,
+.nav-list a:focus-visible {
+  background-color: #eff6ff;
+  color: #1d4ed8;
+}
+
+/* Main layout container (mobile-first: single column) */
+.portal-layout {
+  width: 92%;
+  max-width: 1200px;
+  margin: 1.5rem auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.stories-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.story-card {
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.story-card img {
+  width: 100%; /* 100% of parent card width */
+  height: 22vh;
+  min-height: 170px;
+  max-height: 260px;
+  object-fit: cover;
+  display: block;
+}
+
+.story-content {
+  padding: 1.1rem 1.25rem;
+}
+
+.category {
+  font-family: Arial, sans-serif;
+  font-size: 0.78rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: #1d4ed8;
+}
+
+.story-content h2 {
+  margin: 0.35rem 0 0.5rem 0;
+  font-size: 1.2rem;
+  line-height: 1.3;
+}
+
+.story-content p {
+  margin: 0 0 0.9rem 0;
+  max-width: 58ch;
+  color: #374151;
+  font-size: 0.95rem;
+}
+
+.read-more {
+  font-family: Arial, sans-serif;
+  font-size: 0.88rem;
+  font-weight: bold;
+  color: #1d4ed8;
+  text-decoration: none;
+}
+
+.read-more:hover {
+  text-decoration: underline;
+}
+
+/* Sidebar */
+.sidebar {
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 1.25rem;
+}
+
+.sidebar h2 {
+  margin-top: 0;
+  font-size: 1.1rem;
+  font-family: Arial, sans-serif;
+  border-bottom: 2px solid #1d4ed8;
+  padding-bottom: 0.4rem;
+}
+
+.brief-list {
+  margin: 0;
+  padding-left: 1.15rem;
+}
+
+.brief-list li {
+  margin-bottom: 0.65rem;
+  font-size: 0.92rem;
+}
+
+/* Footer */
+.site-footer {
+  background-color: #1f2937;
+  color: #d1d5db;
+  font-family: Arial, sans-serif;
+  font-size: 0.875rem;
+  text-align: center;
+  padding: 1.5rem 4vw;
+  margin-top: 2rem;
+}
+
+/* =========================================================
+   BREAKPOINT 1: Tablets & small laptops (768px and up)
+   ========================================================= */
+@media (min-width: 768px) {
+  .nav-list {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    padding: 0.75rem 1.5rem;
+  }
+
+  .portal-layout {
+    width: 90%;
+    margin: 2rem auto;
+  }
+
+  .stories-grid {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .story-card {
+    flex: 1 1 45%; /* Two cards per row on tablet */
+  }
+}
+
+/* =========================================================
+   BREAKPOINT 2: Desktops (1024px and up)
+   ========================================================= */
+@media (min-width: 1024px) {
+  .portal-layout {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+
+  .stories-grid {
+    flex: 3 1 0; /* Main column takes ~75% width */
+  }
+
+  .story-card {
+    flex: 1 1 46%;
+  }
+
+  .sidebar {
+    flex: 1 1 0; /* Sidebar takes ~25% width */
+    position: sticky;
+    top: 1rem;
+  }
+}

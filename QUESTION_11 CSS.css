@@ -1,0 +1,128 @@
+/* Element, class, ID, and attribute selectors */
+:root {
+  --bg-page: hsl(216, 33%, 97%);
+  --surface: #ffffff;
+  --ink-primary: rgb(17, 24, 39);
+  --ink-secondary: #4b5563;
+  --accent: #1d4ed8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  background-color: var(--bg-page);
+  color: var(--ink-primary);
+}
+
+/* ID selector */
+#page-header {
+  background-color: #1e3a8a;
+  color: #ffffff;
+  padding: 2rem 1.5rem; /* rem scales relative to root font size */
+  text-align: center;
+}
+
+#page-header h1 {
+  margin: 0 0 0.5rem 0;
+  font-size: 2.25rem;
+  letter-spacing: 0.02em;
+}
+
+.subtitle {
+  margin: 0 auto;
+  max-width: 60ch; /* ch unit matches character width for readable lines */
+  font-size: 1.05rem;
+  color: #dbeafe;
+}
+
+.container {
+  width: 90%;
+  max-width: 820px;
+  margin: 2rem auto;
+}
+
+/* Class selector & grouped selector */
+.card,
+.unit-box {
+  background-color: var(--surface);
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.card h2 {
+  margin-top: 0;
+  font-size: 1.4rem;
+  color: var(--accent);
+}
+
+/* Descendant & pseudo-class selectors */
+.sample-list li {
+  margin-bottom: 0.4rem;
+}
+
+.sample-list li::marker {
+  color: var(--accent);
+  font-weight: bold;
+}
+
+a[href^="https"] {
+  color: #1d4ed8;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+a[href^="https"]:hover {
+  color: #1e3a8a;
+}
+
+/* Text styling examples */
+.styled-quote {
+  font-style: italic;
+  text-align: left;
+  text-transform: none;
+  border-left: 4px solid #059669;
+  padding-left: 1rem;
+  color: #065f46;
+  background-color: #ecfdf5;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+.uppercase-tag {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #b45309;
+}
+
+/* Color format swatches */
+.swatch {
+  display: inline-block;
+  padding: 0.35rem 0.75rem;
+  border-radius: 4px;
+  color: #ffffff;
+  font-weight: 600;
+  margin-right: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.swatch-hex {
+  background-color: #0f766e; /* HEX */
+}
+
+.swatch-rgb {
+  background-color: rgb(180, 83, 9); /* RGB */
+}
+
+.swatch-hsl {
+  background-color: hsl(262, 83%, 58%); /* HSL */
+}
