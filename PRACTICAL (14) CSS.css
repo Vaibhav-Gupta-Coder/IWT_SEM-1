@@ -1,0 +1,162 @@
+/* Base page setup */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #f8f7f4;
+  color: #1f2937;
+  line-height: 1.5;
+}
+
+/* Header uses Flexbox to align brand title and filter/category chips */
+.menu-header {
+  background-color: #1f2937;
+  color: #ffffff;
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.menu-header h1 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.category-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pill {
+  background-color: #374151;
+  color: #ffffff;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.875rem;
+}
+
+/* Main container */
+.menu-container {
+  max-width: 1040px;
+  margin: 24px auto;
+  padding: 0 16px;
+}
+
+.section-title {
+  margin: 0 0 16px 0;
+  font-size: 1.25rem;
+  color: #111827;
+}
+
+/* FLEXBOX ROW: Direction, Wrapping, Spacing & Alignment */
+.menu-grid {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  align-items: stretch; /* Equal-height cards in each row */
+  gap: 20px;
+}
+
+/* FLEXBOX ITEM: Sizing with flex-grow, flex-shrink, and flex-basis */
+.menu-card {
+  display: flex;
+  flex-direction: column; /* Stack image, body, and footer vertically */
+  flex: 1 1 280px;        /* Grow, shrink, ~280px base width for wrapping */
+  max-width: 332px;
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.menu-card img {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  display: block;
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto; /* Fills remaining height so footers line up */
+  padding: 14px 16px;
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.dish-name {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.price {
+  font-weight: bold;
+  color: #b45309;
+  white-space: nowrap;
+}
+
+.dish-desc {
+  margin: 0 0 14px 0;
+  font-size: 0.92rem;
+  color: #4b5563;
+}
+
+/* Pushes price/action row to the bottom of every card */
+.card-footer {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.tag {
+  font-size: 0.8rem;
+  background-color: #fef3c7;
+  color: #92400e;
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+
+.order-btn {
+  background-color: #b45309;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 7px 12px;
+  font-size: 0.88rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.order-btn:hover {
+  background-color: #92400e;
+}
+
+/* Mobile adjustment: stack header items cleanly on narrow screens */
+@media (max-width: 600px) {
+  .menu-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .menu-card {
+    max-width: 100%;
+  }
+}

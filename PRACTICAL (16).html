@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pseudo-Classes &amp; Pseudo-Elements Demo</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f3f4f6;
+      color: #1f2937;
+      line-height: 1.6;
+    }
+
+    /* Pseudo-element: ::selection styles highlighted text */
+    ::selection {
+      background-color: #fde68a;
+      color: #111827;
+    }
+
+    header {
+      background-color: #1e3a8a;
+      color: #ffffff;
+      padding: 24px 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0 0 6px 0;
+      font-size: 1.7rem;
+    }
+
+    /* ::before and ::after add decorative accent bars around the subtitle */
+    header p::before {
+      content: "[ ";
+      color: #93c5fd;
+      font-weight: bold;
+    }
+
+    header p::after {
+      content: " ]";
+      color: #93c5fd;
+      font-weight: bold;
+    }
+
+    header p {
+      margin: 0;
+      color: #e0e7ff;
+    }
+
+    main {
+      max-width: 820px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+
+    section {
+      background-color: #ffffff;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      margin-top: 0;
+      color: #1e3a8a;
+      font-size: 1.25rem;
+    }
+
+    /* ::before adds a decorative square marker before every h2 */
+    h2::before {
+      content: "";
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      background-color: #2563eb;
+      margin-right: 10px;
+      vertical-align: middle;
+      border-radius: 2px;
+    }
+
+    /* Pseudo-element: ::first-letter enlarges the opening character */
+    .lead::first-letter {
+      font-size: 2rem;
+      font-weight: bold;
+      color: #1e3a8a;
+      float: left;
+      line-height: 1;
+      padding-right: 8px;
+    }
+
+    /* Pseudo-classes: :first-child, :last-child, :nth-child(), :hover */
+    .task-list {
+      list-style: none;
+      padding: 0;
+      margin: 14px 0 0 0;
+    }
+
+    .task-list li {
+      padding: 10px 12px 10px 32px;
+      border-bottom: 1px solid #e5e7eb;
+      position: relative;
+      transition: background-color 0.2s ease;
+    }
+
+    .task-list li:last-child {
+      border-bottom: none;
+    }
+
+    .task-list li:nth-child(even) {
+      background-color: #f9fafb;
+    }
+
+    .task-list li:hover {
+      background-color: #eff6ff;
+    }
+
+    /* ::before inserts a custom bullet icon without touching HTML */
+    .task-list li::before {
+      content: "▸";
+      position: absolute;
+      left: 12px;
+      color: #2563eb;
+      font-weight: bold;
+    }
+
+    /* ::after appends a status tag on the first item only */
+    .task-list li:first-child::after {
+      content: "START HERE";
+      margin-left: 10px;
+      font-size: 0.72rem;
+      font-weight: bold;
+      background-color: #dbeafe;
+      color: #1e40af;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    /* Form controls with :focus, :required, :checked, and ::after */
+    .field {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+
+    /* ::after adds a red asterisk after any label paired with a required input */
+    label:has(+ input[required])::after {
+      content: " *";
+      color: #dc2626;
+    }
+
+    input[type="text"],
+    input[type="email"] {
+      width: 100%;
+      max-width: 420px;
+      padding: 9px 12px;
+      border: 1.5px solid #9ca3af;
+      border-radius: 6px;
+      font-size: 0.95rem;
+    }
+
+    /* Pseudo-class: :focus highlights the active input */
+    input[type="text"]:focus,
+    input[type="email"]:focus {
+      outline: none;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .checkbox-row label {
+      margin: 0;
+      font-weight: normal;
+      cursor: pointer;
+    }
+
+    /* :checked styles the following label text */
+    #agree:checked + label {
+      color: #047857;
+      font-weight: bold;
+    }
+
+    /* #agree:checked + label::after appends confirmation text */
+    #agree:checked + label::after {
+      content: " (Confirmed)";
+      color: #047857;
+    }
+
+    /* Button pseudo-classes: :hover, :active, :focus */
+    button {
+      background-color: #2563eb;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 10px 18px;
+      font-size: 0.95rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #1d4ed8;
+    }
+
+    button:active {
+      transform: translateY(1px);
+    }
+
+    button:focus {
+      outline: 3px solid #93c5fd;
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Practice Lab Guide</h1>
+    <p>CSS Pseudo-Classes &amp; Pseudo-Elements</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>Study Checklist</h2>
+      <p class="lead">
+        Pseudo-classes target elements based on state or position, while pseudo-elements style parts of an element or insert content automatically.
+      </p>
+
+      <ul class="task-list">
+        <li>Inspect how ::before and ::after appear in browser DevTools</li>
+        <li>Hover over rows to test the :hover pseudo-class</li>
+        <li>Notice alternating shading from :nth-child(even)</li>
+        <li>Click inside an input field to trigger :focus</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Quick Sign-Up</h2>
+      <form onsubmit="event.preventDefault(); alert('Form submitted!');">
+        <div class="field">
+          <label for="full-name">Full Name</label>
+          <input type="text" id="full-name" required placeholder="Enter your name">
+        </div>
+
+        <div class="field">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" placeholder="Optional email">
+        </div>
+
+        <div class="checkbox-row">
+          <input type="checkbox" id="agree">
+          <label for="agree">I have reviewed the lab rules</label>
+        </div>
+
+        <button type="submit">Submit</button>
+      </form>
+    </section>
+  </main>
+
+</body>
+</html>

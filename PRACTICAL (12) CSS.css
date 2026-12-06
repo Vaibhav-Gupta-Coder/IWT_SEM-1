@@ -1,0 +1,80 @@
+/* INHERITANCE: body sets font-family, color, and line-height inherited by child text */
+body {
+  font-family: Arial, sans-serif;
+  color: #1f2937;
+  line-height: 1.5;
+  background-color: #f9fafb;
+  margin: 0;
+  padding: 0 16px;
+}
+
+/* ELEMENT SELECTOR */
+h3 {
+  color: #1e3a8a;
+  margin-bottom: 4px;
+}
+
+/* CLASS SELECTORS */
+.profile-card {
+  background-color: #ffffff;
+  padding: 12px 16px;
+  border-radius: 6px;
+  margin: 12px 0;
+}
+
+.highlight-tag {
+  background-color: #e0e7ff;
+  color: #1e3a8a;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-weight: bold;
+}
+
+/* ID SELECTOR */
+#home {
+  background-color: #eff6ff;
+  padding: 16px;
+  border-radius: 6px;
+}
+
+/* ATTRIBUTE SELECTORS */
+a[href^="#"] {
+  color: #1d4ed8;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+img[alt*="Vaibhav"] {
+  border-color: #1e3a8a;
+}
+
+/* COMBINED SELECTORS */
+/* Descendant selector (space) */
+#about p {
+  margin: 6px 0;
+}
+
+/* Child selector (>) */
+aside > p {
+  font-weight: bold;
+}
+
+/* Compound selector (tag + class) */
+span.highlight-tag {
+  display: inline-block;
+  margin-top: 6px;
+}
+
+/* Adjacent sibling selector (+) */
+h3 + p {
+  margin-top: 0;
+}
+
+/* SPECIFICITY: element < class < ID < inline style */
+.specificity-note {
+  color: #047857; /* Class specificity */
+}
+
+#academics .specificity-note {
+  color: #7c3aed; /* ID + class beats single class */
+}

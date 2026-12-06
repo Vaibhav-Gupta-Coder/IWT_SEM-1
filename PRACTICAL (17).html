@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+
+<head>
+    <title>CSS Transforms, Transitions &amp; Keyframes Demo</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f1f5f9;
+            color: #0f172a;
+            line-height: 1.5;
+        }
+
+        /* Keyframe animation: continuous gentle pulse on status dot */
+        @keyframes pulseDot {
+
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+
+            50% {
+                transform: scale(1.35);
+                opacity: 0.65;
+            }
+        }
+
+        /* Keyframe animation: smooth entrance for cards */
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Keyframe animation: slow orbital float on hero emblem */
+        @keyframes floatBadge {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-6px) rotate(4deg);
+            }
+        }
+
+        header {
+            background-color: #0f172a;
+            color: #ffffff;
+            padding: 24px 20px;
+        }
+
+        .header-inner {
+            max-width: 960px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .brand-row {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .hero-emblem {
+            width: 52px;
+            height: 52px;
+            border-radius: 12px;
+            background-color: #2563eb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: floatBadge 3.2s ease-in-out infinite;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.5rem;
+        }
+
+        header p {
+            margin: 2px 0 0 0;
+            color: #cbd5e1;
+            font-size: 0.92rem;
+        }
+
+        .live-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: #1e293b;
+            padding: 8px 14px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            border: 1px solid #334155;
+        }
+
+        .live-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background-color: #22c55e;
+            animation: pulseDot 1.6s ease-in-out infinite;
+        }
+
+        main {
+            max-width: 960px;
+            margin: 28px auto;
+            padding: 0 16px;
+        }
+
+        .section-title {
+            margin: 0 0 16px 0;
+            font-size: 1.2rem;
+            color: #1e3a8a;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+            margin-bottom: 28px;
+        }
+
+        /* Card transition + keyframe entrance */
+        .motion-card {
+            background-color: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            animation: fadeSlideUp 0.55s ease-out both;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+
+        .motion-card:nth-child(2) {
+            animation-delay: 0.1s;
+        }
+
+        .motion-card:nth-child(3) {
+            animation-delay: 0.2s;
+        }
+
+        .motion-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 24px rgba(15, 23, 42, 0.12);
+            border-color: #2563eb;
+        }
+
+        .visual-frame {
+            height: 150px;
+            background-color: #eff6ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        /* Image / SVG transforms on card hover */
+        .visual-art {
+            width: 96px;
+            height: 96px;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .motion-card:hover .art-scale {
+            transform: scale(1.18);
+        }
+
+        .motion-card:hover .art-rotate {
+            transform: rotate(18deg) scale(1.08);
+        }
+
+        .motion-card:hover .art-skew {
+            transform: skewX(-8deg) scale(1.06);
+        }
+
+        .card-body {
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .card-body h3 {
+            margin: 0 0 6px 0;
+            font-size: 1.05rem;
+        }
+
+        .card-body p {
+            margin: 0 0 16px 0;
+            font-size: 0.92rem;
+            color: #475569;
+            flex: 1;
+        }
+
+        /* Interactive buttons with smooth transitions & transforms */
+        .btn {
+            align-self: flex-start;
+            background-color: #2563eb;
+            color: #ffffff;
+            border: none;
+            border-radius: 6px;
+            padding: 10px 16px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .btn:hover {
+            background-color: #1d4ed8;
+            transform: translateY(-2px);
+        }
+
+        .btn:active {
+            transform: scale(0.96);
+        }
+
+        .btn-secondary {
+            background-color: #0f766e;
+        }
+
+        .btn-secondary:hover {
+            background-color: #115e59;
+        }
+
+        /* Progress bar / UI strip demonstrating width transition */
+        .status-panel {
+            background-color: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 20px;
+        }
+
+        .status-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            font-weight: bold;
+            font-size: 0.95rem;
+        }
+
+        .track {
+            width: 100%;
+            height: 12px;
+            background-color: #e2e8f0;
+            border-radius: 999px;
+            overflow: hidden;
+            margin-bottom: 14px;
+        }
+
+        .fill {
+            width: 35%;
+            height: 100%;
+            background-color: #2563eb;
+            border-radius: 999px;
+            transition: width 0.5s ease, background-color 0.3s ease;
+        }
+
+        .fill.boosted {
+            width: 100%;
+            background-color: #16a34a;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="header-inner">
+            <div class="brand-row">
+                <div class="hero-emblem" aria-hidden="true">
+                    <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                        <polygon points="14,3 25,22 3,22" fill="#ffffff" />
+                    </svg>
+                </div>
+                <div>
+                    <h1>Motion Studio</h1>
+                    <p>Transforms, transitions, and keyframe animations in pure CSS</p>
+                </div>
+            </div>
+
+            <div class="live-pill">
+                <span class="live-dot" aria-hidden="true"></span>
+                <span>Keyframes Active</span>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <h2 class="section-title">Interactive Cards &amp; Visual Transforms</h2>
+
+        <div class="cards-grid">
+            <!-- Card 1: Scale transform -->
+            <article class="motion-card">
+                <div class="visual-frame">
+                    <svg class="visual-art art-scale" viewBox="0 0 96 96" aria-label="Geometric target graphic">
+                        <circle cx="48" cy="48" r="36" fill="#bfdbfe" />
+                        <circle cx="48" cy="48" r="20" fill="#2563eb" />
+                    </svg>
+                </div>
+                <div class="card-body">
+                    <h3>Scale &amp; Lift</h3>
+                    <p>Hovering lifts the card along the Y axis and scales the graphic smoothly using transitions.</p>
+                    <button type="button" class="btn" onclick="toggleBoost(this)">Boost Meter</button>
+                </div>
+            </article>
+
+            <!-- Card 2: Rotate transform -->
+            <article class="motion-card">
+                <div class="visual-frame">
+                    <svg class="visual-art art-rotate" viewBox="0 0 96 96" aria-label="Diamond gear graphic">
+                        <rect x="24" y="24" width="48" height="48" rx="8" fill="#fde68a" />
+                        <rect x="34" y="34" width="28" height="28" rx="4" fill="#d97706" />
+                    </svg>
+                </div>
+                <div class="card-body">
+                    <h3>Rotate &amp; Tint</h3>
+                    <p>Applies a rotation and subtle scale change to the illustration when the card is hovered.</p>
+                    <button type="button" class="btn btn-secondary" onclick="toggleBoost(this)">Toggle State</button>
+                </div>
+            </article>
+
+            <!-- Card 3: Skew transform -->
+            <article class="motion-card">
+                <div class="visual-frame">
+                    <svg class="visual-art art-skew" viewBox="0 0 96 96" aria-label="Slanted bar graphic">
+                        <rect x="18" y="26" width="60" height="16" rx="4" fill="#a7f3d0" />
+                        <rect x="18" y="52" width="44" height="16" rx="4" fill="#059669" />
+                    </svg>
+                </div>
+                <div class="card-body">
+                    <h3>Skew &amp; Press</h3>
+                    <p>Skews the graphic horizontally on hover while buttons compress slightly on active click.</p>
+                    <button type="button" class="btn" onclick="toggleBoost(this)">Update Bar</button>
+                </div>
+            </article>
+        </div>
+
+        <!-- Interface progress element controlled via transition -->
+        <section class="status-panel" aria-label="Transition meter">
+            <div class="status-header">
+                <span>Transition Progress Bar</span>
+                <span id="meter-label">35%</span>
+            </div>
+            <div class="track">
+                <div id="meter-fill" class="fill"></div>
+            </div>
+            <p style="margin: 0; font-size: 0.9rem; color: #475569;">
+                Click any card button above to transition the bar width and color smoothly.
+            </p>
+        </section>
+
+        <footer>
+
+            <p>&copy; 2026 | Created by Vaibhav Gupta</p>
+
+        </footer>
+    </main>
+</body>
+
+</html>

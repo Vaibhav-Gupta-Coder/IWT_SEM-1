@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+
+<head>
+    <title>Accessible Student Portal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-page: #f4f6f9;
+            --bg-card: #ffffff;
+            --brand-primary: #172e6e;
+            --brand-action: #1d4ed8;
+            --brand-action-hover: #1e3a8a;
+            --text-main: #111827;
+            --text-muted: #374151;
+            --border-subtle: #9ca3af;
+            --focus-ring: #f59e0b;
+            --info-bg: #eff6ff;
+            --info-border: #1d4ed8;
+            --success-bg: #ecfdf5;
+            --success-border: #047857;
+            --success-text: #064e3b;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* Skip link stays tucked away until focused via Tab key */
+        .skip-link {
+            position: absolute;
+            top: -48px;
+            left: 16px;
+            background-color: #111827;
+            color: #ffffff;
+            padding: 10px 16px;
+            border-radius: 6px;
+            font-weight: bold;
+            text-decoration: none;
+            z-index: 1000;
+        }
+
+        .skip-link:focus {
+            top: 12px;
+            outline: 3px solid var(--focus-ring);
+            outline-offset: 2px;
+        }
+
+        /* High-visibility focus indicator for keyboard users */
+        a:focus-visible,
+        button:focus-visible,
+        input:focus-visible,
+        select:focus-visible,
+        textarea:focus-visible {
+            outline: 3px solid var(--focus-ring);
+            outline-offset: 2px;
+        }
+
+        .portal-navbar {
+            background-color: var(--brand-primary);
+        }
+
+        .portal-card {
+            background-color: var(--bg-card);
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+        }
+
+        .portal-card h2 {
+            margin-top: 0;
+            color: var(--brand-primary);
+            font-size: 1.25rem;
+        }
+
+        .campus-img {
+            width: 140px;
+            height: 96px;
+            object-fit: cover;
+            border-radius: 6px;
+            border: 1px solid #cbd5e1;
+        }
+
+        .btn-portal {
+            background-color: var(--brand-action);
+            color: #ffffff;
+            border: 2px solid transparent;
+            border-radius: 6px;
+            padding: 10px 16px;
+            font-size: 0.95rem;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .btn-portal:hover {
+            background-color: var(--brand-action-hover);
+            color: #ffffff;
+        }
+
+        legend {
+            font-weight: bold;
+            color: var(--brand-primary);
+            font-size: 1rem;
+        }
+
+        .field-hint {
+            display: block;
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        .form-control,
+        .form-select {
+            max-width: 500px;
+            border: 1.5px solid var(--border-subtle);
+            color: var(--text-main);
+        }
+
+        .alert-info-custom {
+            background-color: var(--info-bg);
+            border-left: 4px solid var(--info-border);
+            padding: 12px 14px;
+            border-radius: 4px;
+        }
+
+        .alert-success-custom {
+            background-color: var(--success-bg);
+            border-left: 4px solid var(--success-border);
+            color: var(--success-text);
+            padding: 12px 14px;
+            border-radius: 4px;
+            display: none;
+        }
+
+        footer {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+
+    <!-- Keyboard-friendly skip link to jump straight to main content -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Bootstrap Responsive Navbar -->
+    <header>
+        <nav class="navbar navbar-expand-md navbar-dark portal-navbar py-3" aria-label="Primary portal sections">
+            <div class="container" style="max-width: 900px;">
+                <a class="navbar-brand fw-bold fs-5 me-4" href="#main-content">
+                    Northbridge College Student Portal
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#portalNavMenu"
+                    aria-controls="portalNavMenu" aria-expanded="false" aria-label="Toggle navigation menu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="portalNavMenu">
+                    <ul class="navbar-nav gap-md-2">
+                        <li class="nav-item">
+                            <a class="nav-link text-white text-decoration-underline fw-bold"
+                                href="#announcements">Announcements</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-white text-decoration-underline fw-bold" href="#courses">My
+                                Courses</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-white text-decoration-underline fw-bold" href="#support">Help
+                                Desk</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main-content" tabindex="-1" class="container my-4 flex-grow-1" style="max-width: 900px;">
+        <div class="row g-4">
+
+            <!-- Section 1: Announcements & Meaningful Image Alt Text -->
+            <div class="col-12">
+                <section id="announcements" aria-labelledby="announcements-heading" class="card portal-card p-4">
+                    <h2 id="announcements-heading" class="mb-3">Announcements</h2>
+
+                    <div class="d-flex flex-column flex-sm-row align-items-sm-center gap-3 mb-3">
+                        <img src="https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=400&q=80"
+                            alt="Brick college campus building surrounded by green trees under a clear sky"
+                            class="campus-img flex-shrink-0">
+                        <p class="mb-0">
+                            Welcome to the student portal. Review important campus notices, check class times, or reach
+                            academic support.
+                        </p>
+                    </div>
+
+                    <div class="alert-info-custom mb-3" role="note">
+                        <strong>Registration Notice:</strong> Lab section changes close Friday at 5:00 PM.
+                    </div>
+
+                    <div>
+                        <a href="#support" class="btn btn-portal">Go to Help Desk Form</a>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Section 2: Courses & Accessible Live Feedback -->
+            <div class="col-12">
+                <section id="courses" aria-labelledby="courses-heading" class="card portal-card p-4">
+                    <h2 id="courses-heading" class="mb-3">Current Courses</h2>
+
+                    <div class="row row-cols-1 row-cols-md-3 g-3 mb-3">
+                        <div class="col">
+                            <div class="card h-100 border">
+                                <div class="card-body">
+                                    <h3 class="h6 card-title fw-bold">CS101</h3>
+                                    <p class="card-text small mb-1">Introduction to Web Foundations</p>
+                                    <p class="card-text small text-muted mb-0">Monday and Wednesday, 10:00 AM</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card h-100 border">
+                                <div class="card-body">
+                                    <h3 class="h6 card-title fw-bold">MATH110</h3>
+                                    <p class="card-text small mb-1">Discrete Mathematics</p>
+                                    <p class="card-text small text-muted mb-0">Tuesday and Thursday, 11:30 AM</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card h-100 border">
+                                <div class="card-body">
+                                    <h3 class="h6 card-title fw-bold">ENG105</h3>
+                                    <p class="card-text small mb-1">Technical Communication</p>
+                                    <p class="card-text small text-muted mb-0">Friday, 2:00 PM</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <button type="button" class="btn btn-portal" aria-expanded="false" aria-controls="schedule-msg"
+                            onclick="toggleScheduleNote(this)">
+                            View Exam Reminder
+                        </button>
+                    </div>
+
+                    <p id="schedule-msg" class="alert-success-custom mt-3 mb-0" role="status" aria-live="polite">
+                        Midterm exam dates are sent to your college email address at least two weeks in advance.
+                    </p>
+                </section>
+            </div>
+
+            <!-- Section 3: Accessible Form Controls -->
+            <div class="col-12">
+                <section id="support" aria-labelledby="support-heading" class="card portal-card p-4">
+                    <h2 id="support-heading" class="mb-3">Student Help Desk Form</h2>
+
+                    <form onsubmit="handleFormSubmit(event)" novalidate>
+                        <fieldset class="border rounded-2 p-3 mb-3">
+                            <legend class="float-none w-auto px-2">Student Details</legend>
+
+                            <div class="mb-3">
+                                <label for="student-name" class="form-label fw-bold">Full Name (required)</label>
+                                <span id="name-hint" class="field-hint">Enter your first and last name as listed on your
+                                    student record.</span>
+                                <input type="text" class="form-control" id="student-name" name="studentName" required
+                                    aria-describedby="name-hint" autocomplete="name">
+                            </div>
+
+                            <div class="mb-1">
+                                <label for="student-id" class="form-label fw-bold">Student ID (required)</label>
+                                <span id="id-hint" class="field-hint">Format example: STU-2026-042</span>
+                                <input type="text" class="form-control" id="student-id" name="studentId" required
+                                    aria-describedby="id-hint">
+                            </div>
+                        </fieldset>
+
+                        <fieldset class="border rounded-2 p-3 mb-3">
+                            <legend class="float-none w-auto px-2">Request Details</legend>
+
+                            <div class="mb-3">
+                                <label for="topic" class="form-label fw-bold">Support Topic</label>
+                                <select class="form-select" id="topic" name="topic">
+                                    <option value="course-registration">Course Registration</option>
+                                    <option value="id-card">Student ID Card</option>
+                                    <option value="technical-issue">Portal Login or Technical Issue</option>
+                                </select>
+                            </div>
+
+                            <div class="mb-1">
+                                <label for="message" class="form-label fw-bold">Message (required)</label>
+                                <span id="message-hint" class="field-hint">Include relevant course codes or error
+                                    details if applicable.</span>
+                                <textarea class="form-control" id="message" name="message" rows="4" required
+                                    aria-describedby="message-hint"></textarea>
+                            </div>
+                        </fieldset>
+
+                        <button type="submit" class="btn btn-portal">Submit Request</button>
+                    </form>
+
+                    <div id="form-feedback" class="alert-success-custom mt-3" role="status" aria-live="polite">
+                        Your support request has been recorded for this session. Expect a reply within 1 to 2 business
+                        days.
+                    </div>
+                </section>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="container mb-4" style="max-width: 900px;">
+        <p class="mb-0">&copy; 2026 VAIBHAV GUPTA. All rights reserved.</p>
+    </footer>
+
+</body>
+
+</html>

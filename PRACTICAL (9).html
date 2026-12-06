@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<head>
+  <title>Student Portal</title>
+  <style>
+    /* UI/UX Principle: Consistent palette, readable spacing, and clear visual hierarchy */
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: #f4f6f9;
+      color: #1f2937;
+      line-height: 1.5;
+    }
+
+    header {
+      background-color: #1e3a8a;
+      color: #ffffff;
+      padding: 16px 24px;
+    }
+
+    header h1 {
+      margin: 0 0 8px 0;
+      font-size: 1.5rem;
+    }
+
+    nav a {
+      color: #e0e7ff;
+      text-decoration: none;
+      margin-right: 18px;
+      font-weight: bold;
+    }
+
+    nav a:hover,
+    nav a:focus {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+
+    section {
+      background-color: #ffffff;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      margin-top: 0;
+      color: #1e3a8a;
+      font-size: 1.2rem;
+    }
+
+    .btn {
+      display: inline-block;
+      background-color: #2563eb;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 10px 16px;
+      font-size: 0.95rem;
+      cursor: pointer;
+      text-decoration: none;
+      margin-top: 8px;
+    }
+
+    .btn:hover {
+      background-color: #1d4ed8;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 4px;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      max-width: 480px;
+      padding: 8px 10px;
+      border: 1px solid #9ca3af;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      box-sizing: border-box;
+    }
+
+    /* Feedback messages */
+    .alert-info {
+      background-color: #eff6ff;
+      border-left: 4px solid #2563eb;
+      padding: 10px 14px;
+      border-radius: 4px;
+      margin-bottom: 14px;
+    }
+
+    .alert-success {
+      background-color: #ecfdf5;
+      border-left: 4px solid #059669;
+      color: #065f46;
+      padding: 10px 14px;
+      border-radius: 4px;
+      margin-top: 12px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation Menu -->
+  <header>
+    <h1>Student Portal</h1>
+    <nav aria-label="Main Navigation">
+      <a href="#announcements">Announcements</a>
+      <a href="#courses">My Courses</a>
+      <a href="#support">Help Desk</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Section 1: Announcements & Feedback -->
+    <section id="announcements">
+      <h2>Announcements</h2>
+      <div class="alert-info" role="status">
+        <strong>Notice:</strong> Fall lab registration closes Friday at 5:00 PM.
+      </div>
+      <p>Check your timetable and submit any course or support requests below.</p>
+      <a href="#support" class="btn">Submit a Request</a>
+    </section>
+
+    <!-- Section 2: Courses Overview -->
+    <section id="courses">
+      <h2>Current Courses</h2>
+      <ul>
+        <li><strong>CS101:</strong> Introduction to Web Foundations — Mon/Wed 10:00 AM</li>
+        <li><strong>MATH110:</strong> Discrete Mathematics — Tue/Thu 11:30 AM</li>
+        <li><strong>ENG105:</strong> Technical Communication — Fri 2:00 PM</li>
+      </ul>
+      <button type="button" class="btn" onclick="showScheduleNote()">View Exam Reminder</button>
+      <p id="schedule-msg" class="alert-success" role="status">
+        Midterm dates will be posted to your student email 2 weeks in advance.
+      </p>
+    </section>
+
+    <!-- Section 3: Student Support Form -->
+    <section id="support">
+      <h2>Student Help Desk Form</h2>
+      <form onsubmit="handleFormSubmit(event)">
+        <div class="form-group">
+          <label for="student-name">Full Name</label>
+          <input type="text" id="student-name" name="studentName" required placeholder="e.g., Jordan Taylor">
+        </div>
+
+        <div class="form-group">
+          <label for="student-id">Student ID</label>
+          <input type="text" id="student-id" name="studentId" required placeholder="e.g., STU-2026-042">
+        </div>
+
+        <div class="form-group">
+          <label for="topic">Topic</label>
+          <select id="topic" name="topic">
+            <option value="course-registration">Course Registration</option>
+            <option value="id-card">Student ID Card</option>
+            <option value="technical-issue">Portal Login / Technical Issue</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="message">How can we help?</label>
+          <textarea id="message" name="message" rows="3" required placeholder="Describe your question briefly..."></textarea>
+        </div>
+
+        <button type="submit" class="btn">Send Request</button>
+      </form>
+
+      <div id="form-feedback" class="alert-success" role="status">
+        Your request has been recorded for this session. We typically reply within 1–2 business days.
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 XYZ University. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>

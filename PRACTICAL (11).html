@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<head>
+ 
+    <title>CSS Methods, Selectors, Colors &amp; Units</title>
+
+  <!-- External CSS -->
+  <link rel="stylesheet" href="11 CSS.css">
+
+  <!-- Internal CSS -->
+  <style>
+    .internal-highlight {
+      background-color: #fef9c3;
+      border-left: 4px solid #ca8a04;
+      padding: 0.75rem 1rem;
+      border-radius: 4px;
+      font-weight: 500;
+    }
+
+    .px-box {
+      width: 180px;       /* Fixed pixel width */
+      font-size: 14px;
+      background-color: #eff6ff;
+      padding: 10px;
+      border: 1px solid #93c5fd;
+      margin-bottom: 0.75rem;
+    }
+
+    .vw-banner {
+      width: 100%;        /* Percentage of parent container */
+      min-height: 60px;
+      background-color: #f3e8ff;
+      padding: 1rem;
+      border-radius: 6px;
+      font-size: 1.1rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header id="page-header">
+    <h1>CSS Fundamentals Demo</h1>
+    <p class="subtitle">
+      Comparing inline, internal, and external styles alongside core selectors, colors, units, and text formatting.
+    </p>
+  </header>
+
+  <main class="container">
+    <!-- CSS Cascade & Methods -->
+    <section class="card">
+      <h2>1. Inline, Internal &amp; External CSS</h2>
+      <p>
+        External CSS handles shared layout and themes in <code>styles.css</code>.
+      </p>
+      <p class="internal-highlight">
+        Internal CSS styles this box using a <code>&lt;style&gt;</code> block in the document head.
+      </p>
+      <!-- Inline CSS directly on the element -->
+      <p style="color: #991b1b; background-color: #fef2f2; padding: 10px 14px; border-radius: 6px; font-weight: bold;">
+        Inline CSS uses the style attribute directly on one tag—best reserved for quick one-off overrides.
+      </p>
+    </section>
+
+    <!-- Selectors -->
+    <section class="card">
+      <h2>2. Selectors in Action</h2>
+      <p>
+        This section uses an ID selector (<code>#page-header</code>), class selectors (<code>.card</code>),
+        a descendant selector (<code>.sample-list li</code>), and an attribute selector (<code>a[href^="https"]</code>).
+      </p>
+      <ul class="sample-list">
+        <li>List item styled via descendant and marker rules</li>
+        <li>Visit <a href="https://developer.mozilla.org/">MDN Web Docs</a> to see the external link style</li>
+      </ul>
+    </section>
+
+    <!-- Colors -->
+    <section class="card">
+      <h2>3. Color Formats</h2>
+      <span class="swatch swatch-hex">HEX: #0f766e</span>
+      <span class="swatch swatch-rgb">RGB: rgb(180, 83, 9)</span>
+      <span class="swatch swatch-hsl">HSL: hsl(262, 83%, 58%)</span>
+    </section>
+
+    <!-- Units -->
+    <section class="unit-box">
+      <h2>4. CSS Units (px, rem, %, ch)</h2>
+      <div class="px-box">Fixed 180px width and 14px text</div>
+      <div class="vw-banner">
+        Fluid 100% container width with <code>rem</code> spacing and <code>60ch</code> text measure in the header.
+      </div>
+    </section>
+
+    <!-- Typography & Text Styling -->
+    <section class="card">
+      <h2>5. Typography &amp; Text Styling</h2>
+      <p class="uppercase-tag">Section Label — Uppercase &amp; Letter Spacing</p>
+      <p class="styled-quote">
+        “Good typography makes text effortless to read by balancing font family, size, line height, and contrast.”
+      </p>
+      <p style="text-decoration: underline wavy #2563eb; text-align: right;">
+        Right-aligned text with a wavy underline decoration.
+      </p>
+    </section>
+  </main>
+
+</body>
+</html>
